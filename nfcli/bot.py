@@ -38,7 +38,6 @@ lobbies = Lobbies(time(), None)
 wiki_db = Wiki()
 connection = create_connection()
 intents = discord.Intents.default()
-intents.message_content = True
 bot = discord.Bot(intents=intents)
 init_logger("../bot.log", logging.INFO)
 

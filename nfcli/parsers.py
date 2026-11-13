@@ -112,8 +112,7 @@ def get_missile(missile_data: dict) -> Missile:
         if not isinstance(installed_component, dict):
             continue
         active_seeker = any(
-            key.endswith(":type") and value == "ActiveSeekerSettings"
-            for key, value in installed_component.items()
+            key.endswith(":type") and value == "ActiveSeekerSettings" for key, value in installed_component.items()
         )
         if active_seeker and installed_component.get("RejectUnvalidated", "").lower() == "true":
             reject_unvalidated = True

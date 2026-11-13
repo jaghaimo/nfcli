@@ -163,7 +163,13 @@ class Missile(Named, Printable):
     """Models content of a missile template."""
 
     def __init__(
-        self,designation: str,nickname: str,description: str,long_description: str,cost: int,body_key: str,
+        self,
+        designation: str,
+        nickname: str,
+        description: str,
+        long_description: str,
+        cost: int,
+        body_key: str,
         reject_unvalidated: bool = False,
     ) -> None:
         super().__init__(body_key)
@@ -243,9 +249,7 @@ class Craft(Named, Printable):
             self.loadouts = "\n\n".join(full_stats[loadouts_start:])
         else:
             component_lines = [
-                line.partition(":")[2].strip()
-                for line in full_stats[components_start].splitlines()[1:]
-                if line.strip()
+                line.partition(":")[2].strip() for line in full_stats[components_start].splitlines()[1:] if line.strip()
             ]
             component_summary = "Components: " + ", ".join(component_lines)
             following_sections = "\n\n".join(full_stats[components_start + 1 :])
@@ -456,8 +460,7 @@ class Fleet(Named, Printable):
         longest_name = max(len(missile.full_name) for missile in self.missiles)
         if reduction_level >= 7:
             missile_list = [
-                f"{missile.full_name.ljust(longest_name)} : [{missile.cost}pts]"
-                for missile in self.missiles
+                f"{missile.full_name.ljust(longest_name)} : [{missile.cost}pts]" for missile in self.missiles
             ]
         else:
             missile_list = []
@@ -465,9 +468,7 @@ class Fleet(Named, Printable):
                 description = missile.description
                 if reduction_level <= 4 and missile.reject_unvalidated:
                     description = re.sub(r"(ACT\([^)]*\))", r"\1 REJECT", description, count=1)
-                missile_list.append(
-                    f"{missile.full_name.ljust(longest_name)} : {description} [{missile.cost}pts]"
-                )
+                missile_list.append(f"{missile.full_name.ljust(longest_name)} : {description} [{missile.cost}pts]")
         title = self.missile_title
         if reduction_level == 0:
             logging.debug(f"{title}:\n```yaml\n" + "\n".join(missile_list) + "\n```")
@@ -500,10 +501,7 @@ class Fleet(Named, Printable):
             return f"{title}.\n\n*Yes, the craft list was that long.*"
 
         if reduction_level >= 3:
-            craft_list = [
-                f"{craft.full_name} : {craft.frame_class} [{craft.cost}pts]"
-                for craft in self.crafts
-            ]
+            craft_list = [f"{craft.full_name} : {craft.frame_class} [{craft.cost}pts]" for craft in self.crafts]
             return f"{title}:\n```yaml\n" + "\n".join(craft_list) + "\n```"
 
         loadouts_by_craft = []
@@ -549,8 +547,7 @@ class Fleet(Named, Printable):
                 loadout_lines.append(f"{label.ljust(longest_label)} :{separator}{value.strip()}")
             loadouts = "\n".join(loadout_lines)
             craft_list.append(
-                f"{craft.full_name.ljust(longest_label)} : {craft.frame_class} [{craft.cost}pts]\n"
-                f"{loadouts}\n"
+                f"{craft.full_name.ljust(longest_label)} : {craft.frame_class} [{craft.cost}pts]\n{loadouts}\n"
             )
         if reduction_level == 0:
             logging.debug(f"{title}:\n```yaml\n" + "\n".join(craft_list) + "\n```")
