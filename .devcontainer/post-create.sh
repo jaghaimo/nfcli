@@ -1,5 +1,5 @@
 deactivate || true
-poetry install --dev
-pip install pre-commit
+pip install pre-commit uv
+uv sync
 pre-commit autoupdate
 pre-commit install

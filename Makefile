@@ -28,7 +28,7 @@ steam:
 	uv run steam
 
 update:
-	uv update
+	uv upgrade
 	pre-commit autoupdate
 
 wiki:

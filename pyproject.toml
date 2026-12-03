@@ -1,6 +1,6 @@
 [project]
 name = "nfcli"
-version = "1.20.1"
+version = "1.20.2"
 description = "A CLI tool to pretty print fleet and ship files to console."
 authors = [{ name = "Jaghaimo", email = "1764586+jaghaimo@users.noreply.github.com" }]
 requires-python = ">=3.13,<3.14"

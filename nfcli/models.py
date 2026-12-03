@@ -163,7 +163,13 @@ class Missile(Named, Printable):
     """Models content of a missile template."""
 
     def __init__(
-        self,designation: str,nickname: str,description: str,long_description: str,cost: int,body_key: str,
+        self,
+        designation: str,
+        nickname: str,
+        description: str,
+        long_description: str,
+        cost: int,
+        body_key: str,
         reject_unvalidated: bool = False,
     ) -> None:
         super().__init__(body_key)
