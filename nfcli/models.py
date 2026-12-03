@@ -210,11 +210,13 @@ class Missile(Named, Printable):
 class Craft(Named, Printable):
     """Models content of a craft template."""
 
-    def __init__(self, designation: str, nickname: str, long_description: str, cost: int, frame_key: str) -> None:
+    def __init__(
+        self, designation: str | None, nickname: str, long_description: str, cost: int, frame_key: str
+    ) -> None:
         super().__init__(frame_key)
         self.designation = designation
         self.nickname = nickname
-        self.full_name = f"{designation} {nickname}"
+        self.full_name = f"{designation or ''} {nickname}".strip()
         self.cost = cost
         self.frame_class = next(
             (

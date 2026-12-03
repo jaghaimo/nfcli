@@ -67,7 +67,7 @@ def _build_craft_lookup(craft_types: dict) -> dict[str, str]:
     craft_templates = craft_types.get("CraftTemplate", [])
     for craft_template in craft_templates:
         key = craft_template.get("SaveKey", "")
-        designation = craft_template.get("DesignationSuffix", "")
+        designation = craft_template.get("DesignationSuffix") or ""
         nickname = craft_template.get("Nickname", "")
         full_name = f"{designation} {nickname}".strip()
         if key and full_name:
@@ -132,7 +132,7 @@ def get_missile(missile_data: dict) -> Missile:
 
 def get_craft(craft_data: dict) -> Craft:
     return Craft(
-        craft_data["DesignationSuffix"],
+        craft_data.get("DesignationSuffix"),
         craft_data["Nickname"],
         clean_text(craft_data["LongDescription"]),
         int(craft_data["Cost"]),
